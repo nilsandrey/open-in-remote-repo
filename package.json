@@ -1,0 +1,62 @@
+{
+  "name": "open-in-remote-repo",
+  "displayName": "Open in Remote Repo",
+  "description": "Open the current file, selection, folder, or workspace on GitHub for the current or default branch.",
+  "version": "0.0.1",
+  "publisher": "open-in-remote-repo",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onCommand:openInRemoteRepo.openCurrentBranch",
+    "onCommand:openInRemoteRepo.openDefaultBranch"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "openInRemoteRepo.openCurrentBranch",
+        "title": "Open in Remote Repo: Current Branch"
+      },
+      {
+        "command": "openInRemoteRepo.openDefaultBranch",
+        "title": "Open in Remote Repo: Default Branch"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "openInRemoteRepo.openCurrentBranch",
+          "group": "navigation@80"
+        },
+        {
+          "command": "openInRemoteRepo.openDefaultBranch",
+          "group": "navigation@81"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "openInRemoteRepo.openCurrentBranch",
+          "group": "navigation@80"
+        },
+        {
+          "command": "openInRemoteRepo.openDefaultBranch",
+          "group": "navigation@81"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.3"
+  }
+}
